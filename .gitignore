@@ -1,0 +1,13 @@
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+~$*
+.vscode/
+.idea/
+
+# Optional local tooling
+node_modules/
+*.log

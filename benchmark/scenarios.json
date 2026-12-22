@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "unit": "minute",
+  "notes": "Synthetic snapshots. All open tasks are available at now. Availability intervals are [start, end). Actual minutes were logged before now. Remaining is authoritative. Zero means complete. Priority and difficulty range from 1 (low) to 3 (high).",
+  "scenarios": [
+    {
+      "id": "S01", "name": "Single assignment, exact fit",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T19:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S02", "name": "Two courses, staggered deadlines",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T20:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60},
+        {"id":"T2","course":"DB","due":"2027-01-04T20:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S03", "name": "One long task across two days",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T18:45:00+07:00"],
+        ["2027-01-05T09:00:00+07:00","2027-01-05T10:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-05T10:00:00+07:00","estimate":105,"priority":2,"difficulty":2,"actual":0,"remaining":105}
+      ]
+    },
+    {
+      "id": "S04", "name": "Idle time after all work",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T21:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":30,"priority":2,"difficulty":2,"actual":0,"remaining":30},
+        {"id":"T2","course":"DB","due":"2027-01-04T20:00:00+07:00","estimate":45,"priority":2,"difficulty":2,"actual":0,"remaining":45}
+      ]
+    },
+    {
+      "id": "S05", "name": "Same deadline, competing priorities",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T19:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":30,"priority":1,"difficulty":2,"actual":0,"remaining":30},
+        {"id":"T2","course":"DB","due":"2027-01-04T19:00:00+07:00","estimate":30,"priority":3,"difficulty":2,"actual":0,"remaining":30},
+        {"id":"T3","course":"Math","due":"2027-01-04T19:00:00+07:00","estimate":30,"priority":2,"difficulty":2,"actual":0,"remaining":30}
+      ]
+    },
+    {
+      "id": "S06", "name": "Overload from a long early assignment",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T20:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:30:00+07:00","estimate":90,"priority":2,"difficulty":2,"actual":0,"remaining":90},
+        {"id":"T2","course":"DB","due":"2027-01-04T20:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60},
+        {"id":"T3","course":"Math","due":"2027-01-04T20:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S07", "name": "Urgent work cannot fit even alone",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T20:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T18:30:00+07:00","estimate":90,"priority":2,"difficulty":2,"actual":0,"remaining":90},
+        {"id":"T2","course":"DB","due":"2027-01-04T20:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S08", "name": "No available study period",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":45,"priority":2,"difficulty":2,"actual":0,"remaining":45},
+        {"id":"T2","course":"DB","due":"2027-01-04T20:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S09", "name": "Overlapping availability",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T19:00:00+07:00"],
+        ["2027-01-04T18:30:00+07:00","2027-01-04T19:30:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60},
+        {"id":"T2","course":"DB","due":"2027-01-04T19:30:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S10", "name": "Adjacent periods sharing one endpoint",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T18:30:00+07:00"],
+        ["2027-01-04T18:30:00+07:00","2027-01-04T19:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S11", "name": "Duplicate availability",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T19:00:00+07:00"],
+        ["2027-01-04T18:00:00+07:00","2027-01-04T19:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":45,"priority":2,"difficulty":2,"actual":0,"remaining":45},
+        {"id":"T2","course":"DB","due":"2027-01-04T19:00:00+07:00","estimate":30,"priority":2,"difficulty":2,"actual":0,"remaining":30}
+      ]
+    },
+    {
+      "id": "S12", "name": "Short gaps between sessions",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T18:20:00+07:00"],
+        ["2027-01-04T18:40:00+07:00","2027-01-04T19:00:00+07:00"],
+        ["2027-01-04T19:20:00+07:00","2027-01-04T19:40:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":40,"priority":2,"difficulty":2,"actual":0,"remaining":40},
+        {"id":"T2","course":"DB","due":"2027-01-04T19:40:00+07:00","estimate":20,"priority":2,"difficulty":2,"actual":0,"remaining":20}
+      ]
+    },
+    {
+      "id": "S13", "name": "Deadline inside a free period",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T20:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T18:35:00+07:00","estimate":40,"priority":2,"difficulty":2,"actual":0,"remaining":40},
+        {"id":"T2","course":"DB","due":"2027-01-04T20:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S14", "name": "Unfinished work already past due",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T20:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T17:45:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60},
+        {"id":"T2","course":"DB","due":"2027-01-04T19:00:00+07:00","estimate":30,"priority":2,"difficulty":2,"actual":0,"remaining":30}
+      ]
+    },
+    {
+      "id": "S15", "name": "Fully completed assignment",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T19:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T18:30:00+07:00","estimate":60,"priority":2,"difficulty":3,"actual":45,"remaining":0},
+        {"id":"T2","course":"DB","due":"2027-01-04T19:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S16", "name": "Partial progress, loss of 15 minutes",
+      "now": "2027-01-04T18:30:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T20:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T20:15:00+07:00","estimate":60,"priority":3,"difficulty":3,"actual":15,"remaining":45},
+        {"id":"T2","course":"DB","due":"2027-01-04T20:15:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S17", "name": "Partial progress, extra availability restored",
+      "now": "2027-01-04T18:30:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T20:15:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T20:15:00+07:00","estimate":60,"priority":3,"difficulty":3,"actual":15,"remaining":45},
+        {"id":"T2","course":"DB","due":"2027-01-04T20:15:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S18", "name": "Actual duration exceeds estimate, still unfinished",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T19:30:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":45,"priority":2,"difficulty":3,"actual":60,"remaining":20},
+        {"id":"T2","course":"DB","due":"2027-01-04T19:30:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S19", "name": "Missed an entire study period",
+      "now": "2027-01-04T19:15:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T19:00:00+07:00"],
+        ["2027-01-04T19:30:00+07:00","2027-01-04T20:30:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60},
+        {"id":"T2","course":"DB","due":"2027-01-04T20:30:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60}
+      ]
+    },
+    {
+      "id": "S20", "name": "Mixed deadlines, three days and multiple courses",
+      "now": "2027-01-04T18:00:00+07:00",
+      "availability": [
+        ["2027-01-04T18:00:00+07:00","2027-01-04T19:00:00+07:00"],
+        ["2027-01-05T09:00:00+07:00","2027-01-05T10:30:00+07:00"],
+        ["2027-01-06T08:00:00+07:00","2027-01-06T09:00:00+07:00"]
+      ],
+      "tasks": [
+        {"id":"T1","course":"SE","due":"2027-01-04T19:00:00+07:00","estimate":60,"priority":1,"difficulty":2,"actual":0,"remaining":60},
+        {"id":"T2","course":"DB","due":"2027-01-05T10:00:00+07:00","estimate":75,"priority":3,"difficulty":2,"actual":0,"remaining":75},
+        {"id":"T3","course":"Math","due":"2027-01-05T10:30:00+07:00","estimate":30,"priority":2,"difficulty":2,"actual":0,"remaining":30},
+        {"id":"T4","course":"SE","due":"2027-01-06T09:00:00+07:00","estimate":60,"priority":2,"difficulty":2,"actual":0,"remaining":60},
+        {"id":"T5","course":"DB","due":"2027-01-06T09:00:00+07:00","estimate":30,"priority":3,"difficulty":2,"actual":0,"remaining":30}
+      ]
+    }
+  ]
+}

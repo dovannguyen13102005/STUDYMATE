@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyMate · Góc học tập</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"><canvas></canvas></div>
+<header><button class="brand" onclick="go(0)" aria-label="Trang chủ StudyMate">
+<svg width="39" height="39" viewBox="0 0 40 40" fill="none"><path fill="currentColor" d="M2 11q9-1 16 6v18Q11 30 2 30zm36 0q-9-1-16 6v18q7-5 16-5z"/><path fill="currentColor" d="M20 0q1 7 7 7-6 1-7 7-1-6-7-7 6 0 7-7Z"/></svg>StudyMate</button>
+<nav></nav><div class="tools"><button id="language" class="tool" onclick="toggleLanguage()">EN</button><button id="mode" class="tool" onclick="switchLight()"></button>
+<button id="palette" class="tool" title="Giao diện" aria-label="Giao diện" popovertarget="appearance"></button>
+<button id="profile" popovertarget="profileMenu" title="Không gian học tập" aria-label="Không gian học tập"><canvas width="24" height="24"></canvas></button></div></header>
+<div popover id="appearance"></div><div popover id="profileMenu"></div>
+<main></main><dialog><form></form></dialog><div id="toast" role="status"></div>
+<script src="planner.js"></script><script src="landscape.js"></script><script src="language.js"></script><script src="app.js"></script>
+</body></html>
